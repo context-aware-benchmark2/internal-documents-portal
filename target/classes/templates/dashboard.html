@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal Documents Portal | Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="top-nav">
+    <div class="brand">Internal Documents Portal</div>
+    <nav>
+        <a th:href="@{/dashboard}" class="active">Dashboard</a>
+        <a th:href="@{/documents}">Documents</a>
+        <a th:if="${isAdministrator}" th:href="@{/admin/users}">Users</a>
+        <form th:action="@{/logout}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <button class="btn-link" type="submit">Logout</button>
+        </form>
+    </nav>
+</header>
+
+<main class="page-container">
+    <section class="page-header">
+        <h1>Dashboard</h1>
+        <p th:text="'Welcome, ' + ${currentUser.fullName} + '.'"></p>
+    </section>
+
+    <section class="cards-grid">
+        <div class="card">
+            <h3>Documents</h3>
+            <div class="metric" th:text="${documentCount}"></div>
+            <a th:href="@{/documents}" class="btn btn-secondary">Open Documents</a>
+        </div>
+        <div class="card">
+            <h3>Your Role</h3>
+            <div class="metric" th:text="${currentUser.role}"></div>
+            <p class="muted">Role-based access is applied to every section.</p>
+        </div>
+        <div class="card" th:if="${isAdministrator}">
+            <h3>Users</h3>
+            <div class="metric" th:text="${userCount}"></div>
+            <a th:href="@{/admin/users}" class="btn btn-secondary">Manage Users</a>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Quick Navigation</h2>
+        <div class="quick-links">
+            <a class="quick-link" th:href="@{/documents}">View Internal Documents</a>
+            <a class="quick-link" th:if="${isAdministrator}" th:href="@{/documents/new}">Create New Document</a>
+            <a class="quick-link" th:if="${isAdministrator}" th:href="@{/admin/users/new}">Create User Account</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>
